@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#102d2a" />
+  <title>Wishful Christmas — Every Wish Has a Place</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="loading" class="loading-screen">
+    <div class="loading-star">✦</div>
+    <p>Preparing your little Christmas wonderland…</p>
+    <div class="loading-track"><span></span></div>
+  </div>
+
+  <main class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="Wishful Christmas home">
+        <span class="brand-mark">✦</span>
+        <span><strong>Wishful Christmas</strong><small>Every Wish Has a Place</small></span>
+      </a>
+
+      <div class="sidebar-label">YOUR SPACE</div>
+      <section class="tree-section">
+        <div class="section-heading"><h2>Your Trees</h2><button id="newTreeBtn" class="icon-button" title="Plant a new tree">＋</button></div>
+        <p class="muted">Open one of your trees or plant a new one.</p>
+        <div id="treeList" class="tree-list"></div>
+      </section>
+
+      <div class="sidebar-bottom">
+        <div class="tiny-note"><span>❄</span><p>A little wonder, a little magic, a lot of wishes.</p></div>
+        <button id="musicBtn" class="music-button"><span>♫</span><span id="musicLabel">Play Christmas music</span><span class="music-state">OFF</span></button>
+        <input id="volumeControl" class="volume-control" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Music volume">
+      </div>
+    </aside>
+
+    <section class="main-area">
+      <header class="topbar">
+        <div><span class="eyebrow">A PLACE FOR YOUR CHRISTMAS MOMENTS</span><h1 id="roomTitle">The Christmas Living Room</h1></div>
+        <div class="top-actions">
+          <button id="viewBtn" class="soft-button">⤢ <span>Explore room</span></button>
+          <button id="shareTopBtn" class="gold-button">↗ <span>Share your tree</span></button>
+        </div>
+      </header>
+
+      <section class="scene-wrap">
+        <div id="scene" aria-label="Interactive 3D Christmas living room"></div>
+        <div class="scene-vignette"></div>
+        <div class="scene-caption"><span class="live-dot"></span> YOUR CHRISTMAS WONDERLAND <span class="caption-divider">·</span> <span id="wishCountLabel">0 wishes</span></div>
+        <div class="scene-controls"><button id="zoomOut" title="Zoom out">−</button><button id="zoomIn" title="Zoom in">＋</button><button id="resetView" title="Reset view">⌂</button></div>
+        <div class="scene-tip">Drag to look around · Scroll to zoom</div>
+      </section>
+
+      <section class="content-grid">
+        <article class="welcome-card">
+          <div class="card-kicker">✧ YOUR LITTLE CORNER OF CHRISTMAS</div>
+          <h2>Make a wish.<br><em>Let it shine.</em></h2>
+          <p>Every wish adds a little more magic to your tree. Invite the people you love to leave a wish, too.</p>
+          <button id="addWishMain" class="gold-button">＋ Add a Christmas wish</button>
+        </article>
+        <article class="wishes-panel">
+          <div class="panel-heading"><div><span class="eyebrow">FROM YOU & YOUR GUESTS</span><h2>Christmas wishes</h2></div><button id="addWishTop" class="text-button">＋ Add wish</button></div>
+          <div id="wishList" class="wish-list"><div class="empty-state"><span>✧</span><p>Your first Christmas wish is waiting to be written.</p></div></div>
+        </article>
+      </section>
+
+      <footer>Made with a little Christmas magic <span>✦</span> <strong>Wishful Christmas</strong></footer>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop hidden">
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="closeModal" class="modal-close" aria-label="Close">×</button>
+      <div class="modal-symbol">✦</div>
+      <div class="eyebrow" id="modalEyebrow">A LITTLE CHRISTMAS MAGIC</div>
+      <h2 id="modalTitle">Add a Christmas wish</h2>
+      <p id="modalDescription" class="modal-description">Write something lovely and hang it on your tree.</p>
+      <form id="wishForm" class="modal-form">
+        <label>Your name<input id="wishName" maxlength="36" required placeholder="e.g. Johanna"></label>
+        <label>Your Christmas wish<textarea id="wishMessage" maxlength="260" rows="4" required placeholder="This Christmas, I wish for…"></textarea></label>
+        <label class="emoji-label">Choose a little decoration
+          <select id="wishEmoji"><option>⭐</option><option>❤️</option><option>🔔</option><option>❄️</option><option>🎁</option><option>🕊️</option><option>✨</option></select>
+        </label>
+        <button class="gold-button full-button" type="submit">Hang my wish on the tree</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="editBackdrop" class="modal-backdrop hidden">
+    <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+      <button id="closeEdit" class="modal-close" aria-label="Close">×</button>
+      <div class="modal-symbol">❋</div><div class="eyebrow">MAKE IT YOURS</div><h2 id="editTitle">Edit your room</h2>
+      <form id="editForm" class="modal-form">
+        <label>Room name<input id="editRoomName" maxlength="42" required></label>
+        <label>Tree decoration
+          <select id="treeTheme"><option value="classic">Classic Christmas</option><option value="gold">Golden glow</option><option value="candy">Candy colours</option><option value="winter">Winter silver</option></select>
+        </label>
+        <button class="gold-button full-button" type="submit">Save my room</button>
+      </form>
+    </section>
+  </div>
+
+  <div id="shareBackdrop" class="modal-backdrop hidden">
+    <section class="modal compact-modal" role="dialog" aria-modal="true" aria-labelledby="shareTitle">
+      <button id="closeShare" class="modal-close" aria-label="Close">×</button>
+      <div class="modal-symbol">↗</div><div class="eyebrow">SHARE A LITTLE MAGIC</div><h2 id="shareTitle">Invite others to wish</h2>
+      <p class="modal-description">Send this link to friends and family so they can leave a wish on your tree.</p>
+      <div class="share-field"><input id="shareUrl" readonly><button id="copyShare" class="gold-button">Copy</button></div>
+      <p id="shareHint" class="share-hint">Anyone with this link can open this room and add a wish.</p>
+    </section>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+  <script type="module" src="app.js"></script>
+</body>
+</html>
